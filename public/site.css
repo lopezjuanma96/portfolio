@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 var(--text)/1.55 var(--sans); color: var(--ink); background: var(--paper); }
+h1, h2, h3 { font-family: var(--narrow); font-weight: 800; line-height: 1.1; }
+h2 { font-size: var(--text-xxl); }
+h3 { font-size: var(--text-xxl); }
+p { max-width: 34em; text-wrap: pretty; }
+a { color: var(--link); }
+img { display: block; max-width: 100%; height: auto; }
+
+.top, .intro, #games { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); padding-block: var(--gap-l); }
+.top h1 { display: flex; align-items: center; gap: var(--gap-s); font-size: var(--text-xl); }
+.top nav { display: flex; gap: var(--gap); }
+.top a { display: flex; align-items: center; min-height: var(--press); color: inherit; }
+.intro { padding-block: var(--gap-l) var(--gap-xl); }
+.intro p, .lead { font-size: var(--text-l); line-height: 1.35; }
+.intro p { margin-top: var(--gap-s); }
+
+/* The logo stays while the apps go by, and changes with them. */
+.show { display: grid; grid-template-columns: 1fr 1fr; }
+.stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; transition: background-color .5s .3s; }
+.stage[data-app=lach] { background: var(--lach-tint); }
+.stage[data-app=woch] { background: var(--woch-tint); }
+.stage[data-app=sech] { background: var(--sech-tint); }
+#logo { width: min(62%, 60svh, 420px); }
+#logo > * { display: block; width: 100%; }
+.apps article { min-height: 90svh; display: grid; align-content: center; gap: var(--gap); padding: var(--gap-l) clamp(24px, 6vw, 88px); }
+.lead { font-weight: 600; }
+
+#games { padding-block: calc(var(--gap-xl) * 1.5); display: grid; gap: var(--gap-l); scroll-margin-top: 0; }
+.game { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gap-l); align-items: center; }
+.game img { width: 100%; image-rendering: pixelated; border-radius: var(--radius); }
+.game div { display: grid; gap: var(--gap); }
+
+@media (max-width: 760px) {
+  .show { grid-template-columns: 1fr; }
+  .stage { height: 38svh; z-index: 1; }
+  #logo { width: min(56%, 30svh); }
+  .apps article { min-height: 56svh; padding-inline: 20px; }
+  .game { grid-template-columns: 1fr; }
+}

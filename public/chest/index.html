@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Logo sheet, the Chest</title>
+  <link rel="icon" href="icons/lach-small.svg">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/chest.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 400 var(--text)/1.5 var(--sans); color: var(--ink); background: var(--paper); width: min(1000px, 100% - 40px); margin: var(--gap-l) auto var(--gap-xl); display: grid; gap: var(--gap); }
+    h1, h2 { font-family: var(--narrow); line-height: 1.1; } h1 { font-size: var(--text-xxl); } h2 { font-size: var(--text-xl); margin-top: var(--gap-l); }
+    #big { width: 260px; } #big svg { display: block; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--gap-s); }
+    button { font: 600 var(--text) var(--sans); min-width: 90px; min-height: var(--press); border: 1px solid var(--soft); border-radius: var(--radius); background: var(--raised); color: var(--ink); cursor: pointer; }
+    button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap); }
+    figure { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--gap); padding: 20px; border-radius: var(--radius); }
+    figcaption { width: 100%; text-align: center; }
+    svg { display: block; }
+    .light { background: #e9edf0; color: #1d2226; } .dark { background: #0e1114; color: #e8ecee; }
+    .light .chest-edge { display: none; } .dark .chest-edge { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>Logo sheet</h1>
+  <div id="big"></div>
+  <div class="row" id="pick"></div>
+  <h2>Sizes</h2>
+  <p>96 and 40 px have four letters. 24 and 16 px have one.</p>
+  <div class="grid" id="sizes"></div>
+  <h2>Other objects considered</h2>
+  <div class="grid" id="options"></div>
+  <script type="module">
+    import { APPS, logo, OPTIONS, switchingLogo } from './logo.js'
+    const $ = (id) => document.getElementById(id)
+    const at = (app, px, small) => logo(app, { small }).replace('<svg ', `<svg width="${px}" height="${px}" `)
+    const show = switchingLogo($('big'))
+    $('pick').innerHTML = Object.entries(APPS).map(([id, a]) => `<button data-id="${id}">${a.name}</button>`).join('')
+    const pick = (id) => { show(id); for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.id === id) }
+    $('pick').onclick = (e) => { if (e.target.dataset.id) pick(e.target.dataset.id) }
+    pick('lach')
+    $('sizes').innerHTML = Object.values(APPS).flatMap((a) => ['light', 'dark'].map((k) =>
+      `<figure class="${k}">${at(a, 96)}${at(a, 40)}${at(a, 24, true)}${at(a, 16, true)}</figure>`)).join('')
+    $('options').innerHTML = Object.entries(OPTIONS).map(([n, a]) => `<figure class="light">${at(a, 96)}${at(a, 24, true)}<figcaption>${n}</figcaption></figure>`).join('')
+  </script>
+</body>
+</html>

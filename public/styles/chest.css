@@ -1,0 +1,29 @@
+/* Only for the Chest: LACH, WOCH, SECH and whatever ends in CH next. Needs tokens.css. */
+@font-face { font-family: Sofia; src: url(../fonts/sofia-sans-latin-wght-normal.woff2); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: Sofia; src: url(../fonts/sofia-sans-latin-ext-wght-normal.woff2); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+@font-face { font-family: SofiaNarrow; src: url(../fonts/sofia-sans-condensed-latin-wght-normal.woff2); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: SofiaNarrow; src: url(../fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+:root {
+  --sans: Sofia, system-ui, sans-serif;
+  --narrow: SofiaNarrow, 'Arial Narrow', sans-serif;
+  /* Behind a large logo. */
+  --lach-tint: #dde3e8; --woch-tint: #dbe8ff; --sech-tint: #fbe8c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --lach-tint: #1c2329; --woch-tint: #14213a; --sech-tint: #2d210c; }
+}
+
+.chest-edge { display: none; }
+@media (prefers-color-scheme: dark) { .chest-edge { display: inline; } }
+
+/* The switch: the object goes in, the letters roll, the next object comes out. */
+.chest-top { transition: fill .35s .3s; }
+.chest-part { transform: translateY(40px); transition: transform .28s ease-in; }
+.chest-part.on { transform: none; transition: transform .36s calc(.7s + var(--n) * .1s) cubic-bezier(.3, 1.5, .5, 1); }
+.chest-letter { transform: translateY(48px); }
+.chest-letter.on { transform: none; }
+.chest-letter.gone { transform: translateY(-48px); }
+.chest-letter.on, .chest-letter.gone { transition: transform .45s calc(.3s + var(--n) * .08s) cubic-bezier(.5, 0, .3, 1); }
+.chest-letter.from-below { transform: translateY(48px); transition: none; }
+.chest-clasp { opacity: 0; transition: opacity .15s; }
+.chest-clasp.on { opacity: 1; transition: opacity .2s .8s; }

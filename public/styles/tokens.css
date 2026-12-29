@@ -1,0 +1,25 @@
+/* What every project can share. See docs/style.md. */
+:root {
+  color-scheme: light dark;
+
+  --paper: #fbfcfc; --raised: #ffffff; --ink: #1d2226; --soft: #56626b; --line: #c9d0d4;
+  --link: #2f57c4; --focus: #2f57c4; --danger: #a8321f; --ok: #2c6a3a; --warn: #7a5600;
+
+  /* Five sizes, and nothing smaller. */
+  --text-s: 0.875rem; --text: 1rem; --text-l: 1.25rem; --text-xl: 1.75rem; --text-xxl: 2.75rem;
+
+  --gap-s: 8px; --gap: 16px; --gap-l: 32px; --gap-xl: 64px;
+  --radius: 8px;
+  /* The smallest thing that can be pressed. */
+  --press: 40px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101315; --raised: #1b2024; --ink: #e8ecee; --soft: #a3afb7; --line: #3d464d;
+    --link: #8fb0ff; --focus: #8fb0ff; --danger: #ff8a75; --ok: #86d39a; --warn: #f0c25c;
+  }
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+}
