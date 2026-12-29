@@ -44,7 +44,7 @@ These come from reviewing LACH, WOCH and Echo Party. They are about being unders
 - **On dark backgrounds** the CH half gets a thin light edge, or it disappears.
 - **Letters:** Sofia Sans for text and Sofia Sans Condensed for headings. Both are in `public/fonts`.
 - **Voice:** plain and short. Tools get out of the way.
-- **Colours:** brown `#8a4b2a` for CHST, slate `#4a5966` for LACH, sky `#a7c7ff` for WOCH, amber `#f2b84b` for SECH (a proposal). In LACH the other colours are clients, so its own is a neutral.
+- **Colours:** brown `#8a4b2a` for CHST, slate `#4a5966` for LACH, sky `#a7c7ff` for WOCH, amber `#f2b84b` for SECH. In LACH the other colours are clients, so its own is a neutral.
 
 The switch between logos is for pages that show several apps. Inside an app, its logo stays still.
 

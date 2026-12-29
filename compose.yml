@@ -1,0 +1,17 @@
+# Local: docker compose up -d --build --wait, then http://localhost:3400
+# VPS:   see docs/deploy.md
+name: portfolio
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-3400}:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

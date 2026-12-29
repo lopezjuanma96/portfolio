@@ -1,0 +1,10 @@
+# For the VPS: joins the shared "edge" network, where the shared Caddy finds it as
+# portfolio:3000. That name has to be the only one on the network.
+services:
+  portfolio:
+    networks:
+      default:
+      edge:
+networks:
+  edge:
+    external: true

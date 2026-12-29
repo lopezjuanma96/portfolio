@@ -1,0 +1,18 @@
+# Inside the container. HTTPS and compression are added by the shared Caddy in front.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+:3000 {
+	root * /srv
+	respond /healthz ok 200
+	header {
+		# Browsers ask each time if a file changed, so a new version is seen at once.
+		Cache-Control no-cache
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	file_server
+}
