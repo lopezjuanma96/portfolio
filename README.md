@@ -3,24 +3,24 @@
 The page with my projects, and the styles they share. It has no build step and no dependencies: `public/` is the website, as it is.
 
 ```sh
-npm start        # http://127.0.0.1:4173 (the logo sheet is at /chest/)
+npm start        # http://127.0.0.1:4173 (the logo sheet is at /chst/)
 npm test
-npm run icons    # after changing public/chest/logo.js
+npm run icons    # after changing public/chst/logo.js
 ```
 
-## The Chest
+## CHST
 
-The tools whose names end in CH. "The Chest" is a working name: a chest holds tools, and it starts with CH.
+*A chest of doers.* The tools whose names end in CH, and the name of the set. In CHST the CH comes first, because it is the chest; in everything inside it, CH comes last.
 
 | | What it is | On top | Repository |
 |---|---|---|---|
-| LACH | A browser with a folder for each client | Folder flaps | lach-browser |
-| WOCH | A dashboard for the working day | Briefcase handle | woch-hub |
-| SECH | Finding a product in a photo of a shelf | Magnifying glass, a proposal | Not created yet |
+| LACH | A browser with a folder for each client | Folder flaps | Coming soon |
+| WOCH | A dashboard for the working day | Briefcase handle | Coming soon |
+| SECH | Finding a product in a photo of a shelf | A camera, still a proposal | Not created yet |
 
-Their logo is always the same: CH on a dark block that never changes, and a coloured half on top with the other two letters and one object sticking out. Echo Party is not part of the Chest and keeps its own pixel art.
+In an app's logo, CH is a dark lower half that never changes, and the coloured upper half has the other two letters and one object. In CHST's own logo, CH is above: it is the lid, and the apps come out from behind it. Echo Party is not part of CHST and keeps its own pixel art.
 
-To add one: an entry in `APPS` in `public/chest/logo.js`, an article in `public/index.html`, its tint in `public/styles/chest.css` and `public/site.css`, and `npm run icons`. The tests say what is missing.
+To add one: an entry in `APPS` in `public/chst/logo.js`, an article in `public/index.html`, its tint in `public/styles/chst.css` and `public/site.css`, and `npm run icons`. The tests say what is missing.
 
 ## What is here
 
@@ -28,22 +28,22 @@ To add one: an entry in `APPS` in `public/chest/logo.js`, an article in `public/
 |---|---|
 | `public/index.html`, `site.css`, `site.js` | The page |
 | `public/styles/tokens.css` | Colours, sizes and focus for any project |
-| `public/styles/chest.css` | Fonts and logo animation, only for the Chest |
-| `public/chest/` | The logos, their icons, and the logo sheet |
+| `public/styles/chst.css` | Fonts and logo animation, only for CHST |
+| `public/chst/` | The logos, their icons, and the logo sheet |
 | `docs/style.md` | The rules, and which projects follow each |
-| `courses/python/` | Eight notebooks from 2023, not on the page yet |
+| `courses/python/` | Eight Python notebooks from 2023, in Spanish. Kept as a memory, not on the page |
 
 Projects copy the styles and icons they need. There is no package, so a change here never breaks an app.
 
 ## The site before this one
 
-It was made with Docusaurus in 2023. Its source is in the `dev` branch and the built pages are in `main`, which GitHub Pages still publishes.
+It was made with Docusaurus in 2023 and published with GitHub Pages, which is now off. Its source is in the `dev` branch and the built pages are in `main`. Nothing here uses it.
 
 ## Next
 
-- [ ] Decide where it is published: the VPS (`docs/apps.md` in vps-ops explains how to add an app), GitHub Pages, or both.
-- [ ] Take the old site down or redirect it.
-- [ ] Decide what the course becomes. Notebooks 02 to 09 are written; the rest were empty. In 06, the image `seq_vs_nonseq.gif` was already missing.
-- [ ] Decide between English, Spanish or both. The old site had both.
+- [ ] Settle on SECH's object and colour. The options are on the logo sheet.
+- [ ] Publish the page on the VPS.
+- [ ] Replace `main` with this version.
 - [ ] Use the new icons and `tokens.css` in LACH and WOCH.
-- [ ] Settle on SECH's object and colour, and on the name of the Chest.
+- [ ] When LACH and WOCH are public, change "Coming soon" to a link.
+- [ ] Maybe a Spanish version. The page is in English for now.

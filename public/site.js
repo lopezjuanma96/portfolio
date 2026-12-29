@@ -1,4 +1,4 @@
-import { switchingLogo } from './chest/logo.js'
+import { switchingLogo } from './chst/logo.js'
 
 const stage = document.querySelector('.stage')
 const show = switchingLogo(document.getElementById('logo'))

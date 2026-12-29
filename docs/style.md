@@ -34,14 +34,17 @@ These come from reviewing LACH, WOCH and Echo Party. They are about being unders
 
 `tokens.css` gives values for 7, 8, 16 and 19.
 
-## Only the Chest
+## Only CHST
 
-- **Logo:** CH in white on `#1d2226`, always the same. The top half has the app's colour, two letters and one object. Four letters from 32 px up, one letter at 24 px and below.
-- **The object says what the app is for.** One per app, and it comes out of the top.
-- **On dark backgrounds** the lower half gets a thin light edge, or it disappears.
+- **Logo of an app:** CH in white on `#1d2226`, always the same, always below. The top half has the app's colour, two letters and one object. Four letters from 32 px up, one letter at 24 px and below.
+- **Logo of CHST:** the same CH, but above, as the lid of a brown chest with a brass clasp. It has no letters at 24 px and below.
+- **The object says what the app is for.** One per app. It comes out of the top, and may have a detail on the line between the halves, as long as it does not touch the letters.
+- **Names** have four letters and end in CH. Only CHST starts with it.
+- **A short joke goes with the name**, after a dash: "LACH – a browsafolio". Below it, a plain sentence that says what the app does.
+- **On dark backgrounds** the CH half gets a thin light edge, or it disappears.
 - **Letters:** Sofia Sans for text and Sofia Sans Condensed for headings. Both are in `public/fonts`.
 - **Voice:** plain and short. Tools get out of the way.
-- **Colours:** slate `#4a5966` for LACH, sky `#a7c7ff` for WOCH, amber `#f2b84b` for SECH. In LACH the other colours are clients, so its own is a neutral.
+- **Colours:** brown `#8a4b2a` for CHST, slate `#4a5966` for LACH, sky `#a7c7ff` for WOCH, amber `#f2b84b` for SECH (a proposal). In LACH the other colours are clients, so its own is a neutral.
 
 The switch between logos is for pages that show several apps. Inside an app, its logo stays still.
 

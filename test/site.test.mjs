@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
-import { APPS } from '../public/chest/logo.js'
+import { APPS, CHST } from '../public/chst/logo.js'
 import { svgs } from '../scripts/icons.mjs'
 
 const root = new URL('../public/', import.meta.url)
@@ -29,14 +29,15 @@ test('every logo has readable letters and a name that ends in CH', () => {
     assert.match(app.name, /^[A-Z]{2}CH$/)
     assert.ok(contrast(app.top, app.ink) >= 4.5, app.name)
   }
+  assert.ok(contrast(CHST.color, CHST.ink) >= 4.5, 'CHST')
 })
 
 test('the icons match logo.js', () => {
-  for (const [name, svg] of Object.entries(svgs)) assert.equal(read(`chest/icons/${name}`), svg, `${name} is old: npm run icons`)
+  for (const [name, svg] of Object.entries(svgs)) assert.equal(read(`chst/icons/${name}`), svg, `${name} is old: npm run icons`)
 })
 
 test('the pages load nothing from other sites, and nothing that is missing', () => {
-  for (const page of ['index.html', 'chest/index.html']) {
+  for (const page of ['index.html', 'chst/index.html']) {
     for (const [, tag, url] of read(page).matchAll(/<(link|script|img)\b[^>]*?(?:href|src)="([^"]+)"/g)) {
       assert.doesNotMatch(url, /^(https?:)?\/\//, `${page}: ${tag} ${url}`)
       assert.ok(fs.existsSync(new URL(url, new URL(page, root))), `${page}: ${url}`)
@@ -44,8 +45,8 @@ test('the pages load nothing from other sites, and nothing that is missing', () 
   }
 })
 
-test('every app in the Chest is on the page, and has a colour behind it', () => {
-  for (const id of Object.keys(APPS)) {
+test('CHST and every app in it are on the page, and has a colour behind it', () => {
+  for (const id of ['chst', ...Object.keys(APPS)]) {
     assert.ok(read('index.html').includes(`<article data-app="${id}">`), id)
     assert.ok(read('site.css').includes(`.stage[data-app=${id}]`), id)
   }

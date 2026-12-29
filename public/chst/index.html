@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Logo sheet, the Chest</title>
-  <link rel="icon" href="icons/lach-small.svg">
+  <title>Logo sheet, CHST</title>
+  <link rel="icon" href="icons/chst-small.svg">
   <link rel="stylesheet" href="../styles/tokens.css">
-  <link rel="stylesheet" href="../styles/chest.css">
+  <link rel="stylesheet" href="../styles/chst.css">
   <style>
     * { box-sizing: border-box; margin: 0; }
     body { font: 400 var(--text)/1.5 var(--sans); color: var(--ink); background: var(--paper); width: min(1000px, 100% - 40px); margin: var(--gap-l) auto var(--gap-xl); display: grid; gap: var(--gap); }
@@ -21,7 +21,7 @@
     figcaption { width: 100%; text-align: center; }
     svg { display: block; }
     .light { background: #e9edf0; color: #1d2226; } .dark { background: #0e1114; color: #e8ecee; }
-    .light .chest-edge { display: none; } .dark .chest-edge { display: inline; }
+    .light .chst-edge { display: none; } .dark .chst-edge { display: inline; }
   </style>
 </head>
 <body>
@@ -29,20 +29,20 @@
   <div id="big"></div>
   <div class="row" id="pick"></div>
   <h2>Sizes</h2>
-  <p>96 and 40 px have four letters. 24 and 16 px have one.</p>
+  <p>96 and 40 px have four letters. 24 and 16 px have one, and CHST has none.</p>
   <div class="grid" id="sizes"></div>
   <h2>Other objects considered</h2>
   <div class="grid" id="options"></div>
   <script type="module">
-    import { APPS, logo, OPTIONS, switchingLogo } from './logo.js'
+    import { APPS, CHST, logo, OPTIONS, switchingLogo } from './logo.js'
     const $ = (id) => document.getElementById(id)
     const at = (app, px, small) => logo(app, { small }).replace('<svg ', `<svg width="${px}" height="${px}" `)
     const show = switchingLogo($('big'))
-    $('pick').innerHTML = Object.entries(APPS).map(([id, a]) => `<button data-id="${id}">${a.name}</button>`).join('')
+    $('pick').innerHTML = Object.entries({ chst: CHST, ...APPS }).map(([id, a]) => `<button data-id="${id}">${a.name}</button>`).join('')
     const pick = (id) => { show(id); for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.id === id) }
     $('pick').onclick = (e) => { if (e.target.dataset.id) pick(e.target.dataset.id) }
-    pick('lach')
-    $('sizes').innerHTML = Object.values(APPS).flatMap((a) => ['light', 'dark'].map((k) =>
+    pick('chst')
+    $('sizes').innerHTML = [CHST, ...Object.values(APPS)].flatMap((a) => ['light', 'dark'].map((k) =>
       `<figure class="${k}">${at(a, 96)}${at(a, 40)}${at(a, 24, true)}${at(a, 16, true)}</figure>`)).join('')
     $('options').innerHTML = Object.entries(OPTIONS).map(([n, a]) => `<figure class="light">${at(a, 96)}${at(a, 24, true)}<figcaption>${n}</figcaption></figure>`).join('')
   </script>

@@ -1,0 +1,39 @@
+/* Only for CHST: LACH, WOCH, SECH and whatever ends in CH next. Needs tokens.css. */
+@font-face { font-family: Sofia; src: url(../fonts/sofia-sans-latin-wght-normal.woff2); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: Sofia; src: url(../fonts/sofia-sans-latin-ext-wght-normal.woff2); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+@font-face { font-family: SofiaNarrow; src: url(../fonts/sofia-sans-condensed-latin-wght-normal.woff2); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: SofiaNarrow; src: url(../fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+:root {
+  --sans: Sofia, system-ui, sans-serif;
+  --narrow: SofiaNarrow, 'Arial Narrow', sans-serif;
+  /* Behind a large logo. */
+  --chst-tint: #f1e2d6; --lach-tint: #dde3e8; --woch-tint: #dbe8ff; --sech-tint: #fbe8c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --chst-tint: #2a1a10; --lach-tint: #1c2329; --woch-tint: #14213a; --sech-tint: #2d210c; }
+}
+
+.chst-edge { display: none; }
+@media (prefers-color-scheme: dark) { .chst-edge { display: inline; } }
+
+/* Between apps: the object goes in, the letters roll, the next object comes out. */
+.chst-top { transition: fill .35s .3s; }
+.chst-part { transform: translateY(40px); transition: transform .28s ease-in; }
+.chst-part.on { transform: none; transition: transform .36s calc(.7s + var(--n) * .1s) cubic-bezier(.3, 1.5, .5, 1); }
+.chst-letter { transform: translateY(48px); }
+.chst-letter.on { transform: none; }
+.chst-letter.gone { transform: translateY(-48px); }
+.chst-letter.on, .chst-letter.gone { transition: transform .45s calc(.3s + var(--n) * .08s) cubic-bezier(.5, 0, .3, 1); }
+.chst-letter.from-below { transform: translateY(48px); transition: none; }
+.chst-clasp { opacity: 0; transition: opacity .15s; }
+.chst-clasp.on { opacity: 1; transition: opacity .2s .8s; }
+
+/* From CHST: the lid comes down in front of ST, and the app is behind it. */
+.chst-ch { transition: transform .5s .2s cubic-bezier(.6, 0, .2, 1); }
+.closed .chst-ch { transform: translateY(-44px); }
+.chst-corners { rx: 9px; transition: rx .3s .3s; }
+.closed .chst-corners { rx: 22px; }
+.chst-edges > * { transition: opacity .2s .6s; }
+.chst-edges > :last-child, .closed .chst-edges > :first-child { opacity: 0; transition: opacity .1s .1s; }
+.closed .chst-edges > :last-child { opacity: 1; transition: opacity .2s .6s; }
+.waiting .chst-letter, .waiting .chst-top, .still * { transition: none !important; }
